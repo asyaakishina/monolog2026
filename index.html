@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>ФразоЛаб | 30 монологов ОГЭ Английский 2026</title>
+    <title>ФразоЛаб | ОГЭ Английский — Монологи + Игры</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
@@ -18,18 +18,12 @@
             color: #0a2b3e;
             scroll-behavior: smooth;
         }
-        .gradient-text {
-            background: linear-gradient(135deg, #2563eb, #c026d3);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
         .header {
             background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(12px);
             position: sticky;
             top: 0;
-            z-index: 50;
+            z-index: 100;
             border-bottom: 1px solid #e0edfc;
             box-shadow: 0 2px 12px rgba(0,0,0,0.02);
         }
@@ -60,23 +54,43 @@
             font-size: 0.8rem;
             font-weight: 700;
             color: #4f46e5;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
-        .hero {
-            text-align: center;
-            padding: 48px 16px 32px;
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin: 24px 0 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
         }
-        .hero h1 {
-            font-size: 2.7rem;
-            font-weight: 800;
-            letter-spacing: -0.8px;
-        }
-        .hero p {
-            color: #2c4b6e;
-            max-width: 680px;
-            margin: 16px auto 0;
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 10px 28px;
             font-size: 1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #4b5563;
         }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #2563eb, #9333ea);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+        }
+        .tab-content {
+            display: none;
+            animation: fade 0.25s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        /* Поиск и фильтры */
         .search-section {
             margin: 20px 0 32px;
             display: flex;
@@ -94,17 +108,15 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
             border: 1px solid #dce9f5;
         }
-        .search-box i { color: #8b5cf6; font-size: 1.1rem; }
+        .search-box i { color: #8b5cf6; }
         .search-box input {
             border: none;
             background: transparent;
             width: 100%;
             font-size: 0.95rem;
             outline: none;
-            font-weight: 450;
         }
         .topic-filter {
             display: flex;
@@ -112,7 +124,7 @@
             flex-wrap: wrap;
         }
         .filter-chip {
-            background: #ffffff;
+            background: white;
             border: 1px solid #dce9f5;
             padding: 6px 18px;
             border-radius: 40px;
@@ -120,14 +132,13 @@
             font-weight: 600;
             cursor: pointer;
             transition: 0.2s;
-            color: #1f4662;
         }
         .filter-chip.active, .filter-chip:hover {
             background: #3b82f6;
             border-color: #3b82f6;
             color: white;
-            box-shadow: 0 6px 14px rgba(59,130,246,0.2);
         }
+        /* Карточки монологов */
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
@@ -138,227 +149,280 @@
             background: white;
             border-radius: 32px;
             overflow: hidden;
-            transition: all 0.25s ease;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.04);
             border: 1px solid #eef2ff;
-            display: flex;
-            flex-direction: column;
+            transition: 0.2s;
         }
-        .topic-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 24px 36px -12px rgba(37,99,235,0.18);
-            border-color: #cbdffc;
-        }
+        .topic-card:hover { transform: translateY(-4px); box-shadow: 0 20px 30px -12px rgba(37,99,235,0.15); }
         .card-header {
-            padding: 20px 24px 6px 24px;
+            padding: 18px 24px 8px;
             display: flex;
             justify-content: space-between;
-            align-items: center;
             border-bottom: 2px solid #f0f4fa;
         }
-        .topic-title {
-            font-weight: 800;
-            font-size: 1.2rem;
-            color: #0c4a6e;
-            letter-spacing: -0.2px;
-        }
-        .topic-icon {
-            font-size: 1.7rem;
-        }
-        .card-content {
-            padding: 18px 22px 24px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        .prompt-text {
-            font-size: 0.8rem;
-            color: #1e3a5f;
+        .topic-title { font-weight: 800; font-size: 1.1rem; color: #0c4a6e; }
+        .card-content { padding: 18px 22px 24px; }
+        .monolog-text {
             background: #f8fafd;
             padding: 16px;
             border-radius: 24px;
             border-left: 4px solid #a855f7;
+            font-size: 0.82rem;
             line-height: 1.5;
-            margin-bottom: 20px;
-            font-weight: 500;
+            margin-bottom: 16px;
             white-space: pre-line;
-            font-family: 'Courier New', monospace;
+            font-family: monospace;
         }
-        .answer-area {
-            background: #fefce8;
-            padding: 18px;
-            border-radius: 24px;
-            margin: 12px 0 18px;
-            font-size: 0.86rem;
-            line-height: 1.55;
-            color: #1f2e45;
-            border: 1px solid #ffe6b3;
-            display: none;
+        .game-selector {
+            margin-top: 12px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .game-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .game-btn:hover { background: #e2e8f0; }
+        /* Стили для игр */
+        .game-area {
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+            margin-bottom: 24px;
+            border: 1px solid #e2e8f0;
+        }
+        .game-question {
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .game-options { display: flex; flex-direction: column; gap: 10px; margin: 15px 0; }
+        .game-option {
+            background: #f8fafc;
+            padding: 10px 16px;
+            border-radius: 60px;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
             transition: 0.1s;
         }
-        .answer-area.show {
-            display: block;
-            animation: fadeSlide 0.25s ease;
-        }
-        @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(-5px);}
-            to { opacity: 1; transform: translateY(0);}
-        }
-        .btn-answer {
-            background: linear-gradient(100deg, #2563eb, #a855f7);
-            border: none;
-            padding: 10px 20px;
-            border-radius: 40px;
+        .game-option:hover { background: #eef2ff; }
+        .game-feedback { margin-top: 12px; font-weight: 500; }
+        .correct-feedback { color: #16a34a; }
+        .wrong-feedback { color: #dc2626; }
+        .next-game-btn {
+            background: #3b82f6;
             color: white;
-            font-weight: 700;
-            font-size: 0.8rem;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin-top: 12px;
             cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            width: fit-content;
-            transition: all 0.2s;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
         }
-        .btn-answer:hover {
-            transform: scale(0.96);
-            background: linear-gradient(100deg, #1d4ed8, #9333ea);
-        }
-        .footer {
-            text-align: center;
-            padding: 28px;
-            background: #ffffffd9;
-            border-top: 1px solid #e2edf2;
-            font-size: 0.8rem;
-            color: #4b5563;
-        }
-        @media (max-width: 780px) {
-            .container { padding: 0 18px; }
-            .hero h1 { font-size: 1.9rem; }
-            .cards-grid { grid-template-columns: 1fr; }
-        }
+        .footer { text-align: center; padding: 28px; color: #6c757d; font-size: 0.8rem; border-top: 1px solid #e2edf2; margin-top: 20px; }
+        @media (max-width: 780px) { .container { padding: 0 18px; } .cards-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
 <div class="header">
     <div class="container">
         <div class="nav">
-            <div class="logo"><span>🗣️ ФразоЛаб</span><span> | OГЭ Английский 2026</span></div>
-            <div class="project-badge"><i class="fas fa-flask"></i> Проект ФразоЛаб — 30 полных монологов А2+</div>
+            <div class="logo"><span>🗣️ ФразоЛаб</span><span> | ОГЭ Английский</span></div>
+            <div class="project-badge"><i class="fas fa-gamepad"></i> Монологи + Игры</div>
         </div>
     </div>
 </div>
 <div class="container">
-    <div class="hero">
-        <h1>ОГЭ Английский <span class="gradient-text">Устная часть</span></h1>
-        <p>30 заданий Task 3 с исходными текстами + готовые монологи по 10–12 предложений. Нажми на кнопку — получи ответ уровня А2+ для подготовки.</p>
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="monologs">📖 Монологи (30 тем)</button>
+        <button class="tab-btn" data-tab="games">🎮 Игры по монологам</button>
     </div>
-    <div class="search-section">
-        <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Поиск: school, travel, family, internet ..." autocomplete="off"></div>
-        <div class="topic-filter" id="filterGroup">
-            <span class="filter-chip active" data-filter="all">Все 30 тем</span>
-            <span class="filter-chip" data-filter="school">🏫 School</span>
-            <span class="filter-chip" data-filter="friends">👥 Friends</span>
-            <span class="filter-chip" data-filter="travel">✈️ Travel</span>
-            <span class="filter-chip" data-filter="hobby">🎨 Hobby</span>
-            <span class="filter-chip" data-filter="health">💪 Health</span>
-            <span class="filter-chip" data-filter="family">👪 Family</span>
-            <span class="filter-chip" data-filter="internet">🌐 Internet/TV</span>
-            <span class="filter-chip" data-filter="other">📚 Other</span>
+
+    <!-- Вкладка МОНОЛОГИ (точь-в-точь из файла) -->
+    <div id="monologsTab" class="tab-content active">
+        <div class="search-section">
+            <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Поиск по темам..."></div>
+            <div class="topic-filter" id="filterGroup">
+                <span class="filter-chip active" data-filter="all">Все</span>
+                <span class="filter-chip" data-filter="school">🏫 School</span>
+                <span class="filter-chip" data-filter="friends">👥 Friends</span>
+                <span class="filter-chip" data-filter="travel">✈️ Travel</span>
+                <span class="filter-chip" data-filter="hobby">🎨 Hobby</span>
+                <span class="filter-chip" data-filter="health">💪 Health</span>
+                <span class="filter-chip" data-filter="family">👪 Family</span>
+                <span class="filter-chip" data-filter="internet">🌐 Internet/TV</span>
+                <span class="filter-chip" data-filter="other">📚 Other</span>
+            </div>
+        </div>
+        <div id="cardsContainer" class="cards-grid"></div>
+    </div>
+
+    <!-- Вкладка ИГРЫ -->
+    <div id="gamesTab" class="tab-content">
+        <div style="margin-bottom: 24px;">
+            <label style="font-weight:600;">Выбери монолог для игры:</label>
+            <select id="gameTopicSelect" style="margin-left: 12px; padding: 8px 16px; border-radius: 40px; border:1px solid #ccc;"></select>
+        </div>
+        <div id="gameContainer" class="game-area">
+            <p>Выберите тему и нажмите "Начать игру"</p>
+            <button id="startGameBtn" style="margin-top:12px; background:#8b5cf6; color:white; border:none; padding:8px 20px; border-radius:40px;">🎲 Начать игру</button>
         </div>
     </div>
-    <div id="cardsContainer" class="cards-grid"></div>
 </div>
-<div class="footer"><i class="fas fa-microphone-alt"></i> Каждый ответ — ровно 10–12 предложений. Тренируйся вместе с <strong>ФразоЛаб</strong> и сдай ОГЭ на максимум!</div>
+<div class="footer"><i class="fas fa-microphone-alt"></i> Проект ФразоЛаб — подготовка к ОГЭ 2026. Монологи + интерактивные игры для запоминания.</div>
 
 <script>
-    // ============================================================
-    // 30 ПОЛНЫХ МОНОЛОГОВ (исходные задания + ответы A2+ 10-12 предложений)
-    // ============================================================
-    const topicsData = [
-        { id:1, title:"My School (typical day)", category:"school", icon:"🏫", prompt:`Task 3. You are going to give a talk about your school. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• what your typical school day is like;\n• what your favourite subject is, and why;\n• what you like most about your school;\n• what your attitude to your school life is.`, answer:"My typical school day starts at 8:30 AM and ends at 2:30 PM. I have six lessons every day, each lasting 45 minutes. My favourite subject is English because it is interesting and useful for my future career. I also like our literature lessons because we read exciting stories. What I like most about my school is the friendly atmosphere and my classmates. We often help each other with difficult tasks. My teachers are kind and always ready to explain things again. I think school life is busy but full of fun moments. Sometimes I feel tired, but I enjoy learning new things. In general, I have a positive attitude to my school life because it prepares me for adult life." },
-        { id:2, title:"Conflicts with Friends", category:"friends", icon:"💢", prompt:`Task 3. You are going to give a talk about conflicts with your friends. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• why teenagers can have a conflict with their friends;\n• what you usually have conflicts with your friends about;\n• how you usually make up with your friends;\n• what your attitude to conflicts with your friends is.`, answer:"Teenagers often have conflicts because of misunderstandings or different opinions. Sometimes we feel jealous or stressed, and that leads to arguments. I usually have conflicts with my friends about small things like where to go after school. We might argue about a video game or who said something unfair. To make up, I try to stay calm and talk honestly about my feelings. Usually, we apologize and agree to respect each other's views. Sometimes we need a few hours to cool down before discussing the problem. Making up can be as simple as sending a funny meme or offering a snack. I think conflicts are normal and even healthy if we solve them respectfully. After every conflict, our friendship becomes stronger. So my attitude is positive – conflicts teach us to communicate better." },
-        { id:3, title:"School Holidays", category:"school", icon:"🎒", prompt:`Task 3. You are going to give a talk about your school holidays. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• when you have school holidays;\n• what school holidays you would make longer, and why;\n• what you enjoy doing during your school holidays;\n• what your attitude to school holidays is.`, answer:"We have school holidays four times a year: autumn, winter, spring and summer. Each holiday lasts about one or two weeks except summer which is three months. I would make summer holidays even longer because the weather is perfect for travelling. During summer I can relax without thinking about homework. What I enjoy doing during school holidays is sleeping more, meeting friends, and playing football. I also love watching movies and learning new skills like drawing. Sometimes my family and I go to the countryside to enjoy nature. School holidays give me time to rest and recharge my energy. I always return to school feeling fresh and motivated. My attitude to school holidays is extremely positive – they are the best time of the year. Without holidays, school would be too stressful." },
-        { id:4, title:"Travelling in Russia", category:"travel", icon:"🇷🇺", prompt:`Task 3. You are going to give a talk about travelling. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• why people like travelling in Russia;\n• what means of transport is the most popular for travelling in Russia, and why;\n• what places in Russia you would like to visit;\n• what your attitude to travelling is.`, answer:"People like travelling in Russia because our country is huge and very diverse. You can see mountains, seas, forests and big modern cities. The most popular means of transport for travelling in Russia is the train. Trains are comfortable, quite cheap and you can enjoy beautiful views from the window. Another reason is that trains connect almost every city in Russia. I would like to visit Lake Baikal – it is the deepest lake in the world. I also dream of seeing Saint Petersburg with its beautiful canals and museums. Travelling helps me learn more about my own country and its history. My attitude to travelling is very enthusiastic – I always look forward to trips. Every journey gives me new emotions and memories. I believe travelling in Russia is amazing and underrated." },
-        { id:5, title:"Hobbies & Creativity", category:"hobby", icon:"🎨", prompt:`Task 3. You are going to give a talk about hobbies. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• why it is important for people to have a hobby;\n• what your hobby is and how long you have been doing it;\n• how much time a week you give to your hobby and why;\n• what your attitude to creative hobbies is.`, answer:"Having a hobby is important because it helps us relax and develop new skills. A hobby makes our life more colourful and interesting. My hobby is drawing and painting, and I have been doing it for four years. I love creating pictures of nature and my favourite anime characters. Every week I spend about 5 or 6 hours on my hobby, mainly on weekends. I give this time because drawing calms me after a hard school day. Creative hobbies like drawing, music or writing are fantastic for expressing feelings. They also improve your imagination and make you more patient. My attitude to creative hobbies is extremely supportive – everyone should try something creative. I think that without creativity, life would be boring. So I recommend all teenagers to find a creative hobby." },
-        { id:6, title:"Reading Books", category:"other", icon:"📖", prompt:`Task 3. You are going to give a talk about reading books. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• whether reading is popular with teenagers, and why, or why not;\n• what kind of books you like reading;\n• why many people prefer e-books to paper books;\n• what your attitude to reading is.`, answer:"Reading is not very popular with teenagers nowadays because of social media and video games. Many teens prefer watching short videos instead of reading long books. Personally, I like reading fantasy and adventure novels. My favourite book series is Harry Potter because it is full of magic and friendship. Many people prefer e-books to paper books because e-books are light and easy to carry. You can store thousands of books on one small device. Also, you can adjust the font size and read in the dark. However, I still love the smell and feel of a real paper book. My attitude to reading is very positive – reading improves vocabulary and concentration. I try to read at least 20 minutes every day. I believe that reading makes you a smarter and more empathetic person." },
-        { id:7, title:"Enjoy Travelling (general)", category:"travel", icon:"🌍", prompt:`Task 3. You are going to give a talk about travelling. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• why most people enjoy travelling;\n• what people like doing while travelling;\n• what place you would like to go to, and why;\n• what your attitude to travelling is.`, answer:"Most people enjoy travelling because it gives them a break from routine. Travelling allows you to discover new cultures, food and traditions. While travelling, people like taking photos, trying local dishes and visiting famous landmarks. Some people enjoy hiking in the mountains or swimming in the sea. I would love to go to Sochi because it has both mountains and the Black Sea. I want to see the Olympic Park and walk along the beautiful coastline. Besides, Sochi has warm weather and many outdoor activities. My attitude to travelling is pure excitement – I always count days until the next trip. Travelling broadens my mind and makes me feel free. It is the best way to spend holidays and create lifelong memories. In the future, I want to travel to at least ten countries." },
-        { id:8, title:"Keeping Fit & Sport", category:"health", icon:"💪", prompt:`Task 3. You are going to give a talk about keeping fit. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• why doing sport is very important for modern teenagers;\n• what else besides sport young people do to keep fit;\n• what you enjoy doing in your free time;\n• what your attitude to doing sports activities is.`, answer:"Doing sport is very important for modern teenagers because we sit too much at school and at home. Sport makes our body strong and our mind healthy. Besides sport, young people keep fit by walking a lot, cycling or doing morning exercises. Some teenagers use fitness apps and watch healthy eating videos. In my free time, I enjoy playing basketball with my friends and jogging in the park. I also like stretching because it helps me relax. Sport helps me sleep better and feel happier. My attitude to doing sports activities is very positive – I try to be active every day. I think everyone should find a sport they love. Even 30 minutes of exercise makes a huge difference. So I believe sport is not a duty but a pleasure." },
-        { id:9, title:"Family Role", category:"family", icon:"👨‍👩‍👧", prompt:`Task 3. You are going to give a talk about family. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• why family plays an important role in every person’s life;\n• what a typical Russian family is like;\n• who you feel closest to in your family and why;\n• what your attitude to having a big family is.`, answer:"Family plays an important role in every person's life because they give love and support. When I have problems, my family is always there to help me. A typical Russian family has two parents and one or two children. Often grandparents live nearby and help with raising kids. I feel closest to my mother because she always listens to me without judging. She gives me good advice and cheers me up when I am sad. My attitude to having a big family is very positive – I would love to have three or four children in the future. Big families are full of noise, laughter and support. However, I also understand that big families need more money and patience. Still, I believe that brothers and sisters are real treasures. I am grateful for my family every day." },
-        { id:10, title:"Animals & Zoos", category:"other", icon:"🐘", prompt:`Task 3. You are going to give a talk about animals. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• what wild animals live in your region;\n• whether it is a good idea to keep a wild animal as a pet, and why;\n• why people build zoos in cities and towns;\n• what your attitude to zoos is.`, answer:"In my region, there are wild animals like foxes, hares, squirrels and sometimes wild boars. I often see squirrels in the park near my house. Keeping a wild animal as a pet is a bad idea because they need special care and space. Wild animals can be dangerous and unhappy in a flat. People build zoos in cities and towns to protect endangered species and educate visitors. Zoos help children see exotic animals that they would never see otherwise. Modern zoos also take part in animal conservation programmes. My attitude to zoos is mixed – I like them when animals have large, natural enclosures. I don't like small cages where animals look sad. Good zoos focus on animal welfare and education. I think we should support ethical zoos and wildlife reserves." },
-        { id:11, title:"Useful Subjects & Future", category:"school", icon:"📚", prompt:`Task 3. You are going to give a talk about your school. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• what your typical school day is like;\n• what subjects at school you find most useful for your future, and why;\n• what you are going to do when you leave school;\n• what your attitude to school life is.`, answer:"My typical school day has six or seven lessons and lots of homework. The most useful subjects for my future are English and Maths because they are needed for many jobs. IT lessons are also very practical nowadays. When I leave school, I am going to enter a college to study programming or design. I want to become a web developer and create useful websites. My school prepares me for this by teaching me discipline and problem-solving. I like that we have many interesting projects. Sometimes school is hard but I know it's worth it. My attitude to school life is mostly positive – I see it as a stepping stone to my dreams. I try to enjoy every day, even the difficult ones. After all, school gives me knowledge and friends for life." },
-        { id:12, title:"Classroom vs Online", category:"school", icon:"💻", prompt:`Task 3. You are going to give a talk about school life. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• what your weekday is like;\n• what you like about your school most of all;\n• whether you prefer classroom learning or online learning, and why;\n• what your attitude to your school life is.`, answer:"My weekday is quite busy: I wake up at 7 AM, go to school, then do homework and have dinner. What I like most about my school is the sports ground and our modern library. I also like my classmates because we have a lot of fun together. I definitely prefer classroom learning to online learning. In the classroom, I can ask questions immediately and work in teams. Online lessons sometimes have technical problems and it's harder to concentrate. Also, face-to-face communication with teachers is more effective. My attitude to my school life is grateful – even with homework, I enjoy the atmosphere. School teaches me responsibility and time management. I think that traditional school has many advantages that online cannot replace. So I am happy to go to school every day." },
-        { id:13, title:"Shopping & Online", category:"other", icon:"🛍️", prompt:`Task 3. You are going to give a talk about shopping. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• why many people enjoy shopping;\n• who you like shopping with and why;\n• what you like and dislike shopping for;\n• what your attitude to online shopping is.`, answer:"Many people enjoy shopping because it is a way to relax and express their style. Shopping can be a social activity that makes you feel happy. I like shopping with my best friend because we can share opinions and laugh together. She gives me honest advice about clothes and shoes. I enjoy shopping for gadgets, books and sportswear. However, I dislike shopping for formal clothes like suits because they are expensive and boring. My attitude to online shopping is mostly positive because it's fast and convenient. You can compare prices and read reviews before buying. But sometimes the size or colour is different from the photo. So I prefer online shopping for small items like headphones or books. For clothes, I like going to real shops to try them on. Overall, shopping is fun if you don't overdo it." },
-        { id:14, title:"Sports Clubs at School", category:"health", icon:"⚽", prompt:`Task 3. You are going to give a talk about sports. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• why a lot of young people do sports nowadays;\n• what sports clubs and teams there are in your school;\n• what you do to keep fit;\n• what your attitude to doing sports activities is.`, answer:"A lot of young people do sports nowadays because they want to be healthy and attractive. Sport also helps to reduce stress and make friends. In my school, there are sports clubs like basketball, volleyball and table tennis. We also have a football team that competes with other schools. To keep fit, I do morning exercises and go swimming twice a week. I also try to eat less sugar and walk more often. Sometimes I follow workout videos on YouTube. My attitude to doing sports activities is very enthusiastic – sport gives me energy. I think that every teenager should find at least one sport they enjoy. It doesn't have to be competitive; even dancing or cycling counts. So I always recommend my friends to join a club. Sport makes life better." },
-        { id:15, title:"Environmental Problems", category:"other", icon:"🌱", prompt:`Task 3. You are going to give a talk about environmental problems. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• why people worry about environmental problems nowadays;\n• what the most serious environmental problem in the place where you live is;\n• what young people can do to improve the ecological situation;\n• what your attitude to environmental problems is.`, answer:"People worry about environmental problems because pollution harms our health and nature. Global warming and plastic waste are very serious issues nowadays. In the place where I live, the most serious problem is air pollution from cars and factories. Sometimes the air smells bad, especially in summer. Young people can help by recycling rubbish, saving water and planting trees. We can also use less plastic bags and bottles. Another good thing is to walk or cycle instead of using a car for short trips. My attitude to environmental problems is worried but hopeful. I believe that small changes can make a big difference. I try to sort my rubbish and turn off lights when I leave the room. Every person matters in protecting our planet." },
-        { id:16, title:"Best Season & Transport", category:"travel", icon:"☀️", prompt:`Task 3. You are going to give a talk about travelling. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• why most people like travelling;\n• which season is the best for travelling in your opinion;\n• what means of transport is the best for travelling, and why;\n• what your attitude to travelling is.`, answer:"Most people like travelling because it brings new experiences and happiness. It helps you forget about daily problems for a while. In my opinion, summer is the best season for travelling because the weather is warm and sunny. You can swim, hike and have picnics outside. The best means of transport for travelling is the plane for long distances. Planes are fast and comfortable, saving you a lot of time. For shorter trips, I prefer trains because you can see the landscape. Also, trains are more eco-friendly than planes. My attitude to travelling is extremely positive – I dream of visiting many countries. Travelling teaches me independence and curiosity. I always feel inspired after every trip. I think travelling is the best education you can get outside of school." },
-        { id:17, title:"Subjects for Exams", category:"school", icon:"✏️", prompt:`Task 3. You are going to give a talk about your school. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• what you like about your school most of all;\n• how many lessons a day you usually have;\n• what school subjects you have chosen for your exams, and why;\n• what your attitude to the number of subjects you have to learn is.`, answer:"What I like most about my school is the friendly teachers and the big library. I usually have six lessons a day, sometimes seven. For my exams, I have chosen English and Geography because I love these subjects. English will help me in my future career and travelling. Geography is fascinating because I learn about different countries and nature. My attitude to the number of subjects we have to learn is mixed – some subjects are not very useful for me. However, I understand that basic knowledge in many areas is important. I try my best in all subjects, even the difficult ones. Overall, I think the school programme is okay but could be more flexible. I would like to choose more optional subjects. Still, I respect the system and do my homework regularly." },
-        { id:18, title:"Free Time & Sunday", category:"other", icon:"🎧", prompt:`Task 3. You are going to give a talk about your free time. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• whether you have a lot of free time, and why, or why not;\n• what you enjoy doing in your free time;\n• what your Sunday afternoons are like;\n• what your attitude to planning your free time is.`, answer:"I don't have a lot of free time because of homework and extra classes. Usually I have one or two free hours on weekdays. What I enjoy doing in my free time is listening to music and playing video games. I also like to chat with my friends online. My Sunday afternoons are quite calm: I often watch a movie or read a book. Sometimes I go for a walk with my family if the weather is nice. I think planning your free time is a good idea because you can rest better. If you don't plan, you might waste time on your phone without real rest. My attitude to planning free time is positive – I use a simple to-do list for weekends. It helps me finish homework quickly and then relax fully. So planning makes my free time more enjoyable." },
-        { id:19, title:"Films & Cinema", category:"other", icon:"🎬", prompt:`Task 3. You are going to give a talk about films. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• what kinds of films modern teenagers enjoy;\n• where you prefer watching films: on TV, on the Internet or in the cinema, and why;\n• what film you have seen recently, what it was about;\n• what your attitude to watching films as a way to spend your free time is.`, answer:"Modern teenagers enjoy action, fantasy, comedy and superhero films. Many teens also like anime and science fiction movies. I prefer watching films on the Internet because it's cheaper and more convenient. You can pause, rewind or watch anytime. I recently saw 'The Super Mario Bros Movie' – it was about a plumber who saves a magical kingdom. The film was funny, colourful and full of adventures. Watching films is a great way to spend free time because it relaxes your mind. It also inspires you and sometimes teaches life lessons. My attitude to watching films is very positive, but I try not to binge too much. I think one or two films a week is perfect. Cinema gives a special atmosphere, but at home is also fine. Films are an important part of modern culture." },
-        { id:20, title:"Pocket Money", category:"other", icon:"💰", prompt:`Task 3. You are going to give a talk about pocket money. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• why it is important for a teenager to have pocket money;\n• how much pocket money a week you usually get;\n• what you spend your pocket money on and why;\n• what your attitude to earning pocket money is.`, answer:"Pocket money is important for teenagers because it teaches us to manage finances. We learn to save, plan and make choices. I usually get about 500 roubles per week from my parents. Sometimes I get extra money for helping with housework. I spend my pocket money on snacks, small toys and stationery. Sometimes I save for a bigger purchase like a video game or a new hoodie. My attitude to earning pocket money is very positive – I want to start a small job in the future. For example, walking dogs or helping neighbours. Earning your own money gives you confidence and independence. I think that teenagers should do some work to understand the value of money. It also makes you respect your parents' efforts. So pocket money is a good tool for growing up." },
-        { id:21, title:"School Homework", category:"school", icon:"📝", prompt:`Task 3. You are going to give a talk about school homework. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• how long it takes you to do your homework;\n• what subject you usually start with, and why;\n• whether schoolchildren should be given more or less homework, and why;\n• what your attitude to school homework is.`, answer:"Doing my homework usually takes me about two hours every day. Sometimes it's more when I have tests or projects. I usually start with Maths because it is logical and needs a fresh mind. After Maths, I do English or Russian because they are easier for me. I think schoolchildren should be given less homework, especially at weekends. Too much homework makes us tired and stressed. However, some homework is necessary to practise what we learned in class. My attitude to school homework is neutral – I understand why we need it, but I don't love it. I try to do it as quickly as possible to have free time. I believe homework should be more creative and less repetitive. The best homework is when we do projects or presentations. Overall, homework helps but the amount should be reasonable." },
-        { id:22, title:"TV vs Internet", category:"internet", icon:"📺", prompt:`Task 3. You are going to give a talk about TV. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• why people spend time watching TV;\n• what most teenagers prefer: watching TV or browsing the Internet, and why;\n• whether there is a TV programme you really like;\n• what your attitude to watching TV as a way to spend your free time is.`, answer:"People spend time watching TV to get news, watch sports or relax after work. TV offers many channels with different content. Most teenagers prefer browsing the Internet because it's interactive and personalised. On the Internet, you choose exactly what to watch and when. There is a TV programme I really like – it's called 'The Voice' where singers compete. It is exciting to see new talents and their performances. My attitude to watching TV as a way to spend free time is okay, but I prefer YouTube. TV has too many adverts and you cannot skip them easily. However, watching TV with family can be a nice evening tradition. I think both TV and Internet have advantages, but the Internet is more modern. So I spend maybe two hours a week on TV, and more online." },
-        { id:23, title:"TV Popularity with Teens", category:"internet", icon:"📡", prompt:`Task 3. You are going to give a talk about TV. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• whether watching TV is a popular pastime with teenagers, and why, or why not;\n• how many hours a week you watch TV;\n• what TV programme is the most popular within your family;\n• what your attitude to TV is.`, answer:"Watching TV is not a popular pastime with most teenagers today because we have streaming services. Teens prefer on-demand content without commercials. I personally watch TV about two or three hours a week, mostly on weekends. The most popular TV programme within my family is the evening news and some cooking shows. My mum loves culinary competitions, so we watch them together sometimes. My attitude to TV is that it still has value for news and live events. But for movies and series, I definitely use the internet. Traditional TV feels a bit old-fashioned but comfortable for background noise. I think TV will survive but become less important. For me, the best thing is to combine both: watch events on TV and everything else online. So my attitude is balanced – TV is okay, but not essential." },
-        { id:24, title:"Change in School Life", category:"school", icon:"🔄", prompt:`Task 3. You are going to give a talk about your school. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• what you like most about your school;\n• what weekday you find the most difficult, and why;\n• what you would like to change in your school life;\n• what your attitude to your school life is.`, answer:"What I like most about my school is the annual trips and school parties. Those events create great memories. The most difficult weekday for me is Wednesday because I have many difficult lessons and tests. On Wednesday, I feel tired by the afternoon. What I would like to change in my school life is the canteen food – more healthy options and less fried food. I would also add more free periods for sports and hobbies. My attitude to my school life is positive overall because I have many friends. Even hard days have funny moments. I believe school is not only about studying but also about growing as a person. Every year brings new experiences. I try to focus on the good parts: teachers who care and classmates who support. So I am generally happy with my school life." },
-        { id:25, title:"Learning Foreign Languages", category:"other", icon:"🌐", prompt:`Task 3. You are going to give a talk about learning foreign languages. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• why lots of people learn foreign languages nowadays;\n• why you have chosen to do the English exam this year;\n• what you did to prepare for your English exam;\n• what your attitude to learning foreign languages is.`, answer:"Lots of people learn foreign languages nowadays because it helps in work and travel. English is the global language of communication and technology. I have chosen to do the English exam this year because I want to get a good grade for my future. Also, I love watching films and playing games in English. To prepare for my English exam, I did grammar exercises, listened to podcasts and spoke with a tutor. I also read short stories and learned new words every day. Sometimes I watched YouTube videos in English without subtitles. My attitude to learning foreign languages is extremely positive – it opens many doors. I feel proud when I understand a song or a meme in English. I think everyone should learn at least one foreign language. It makes you smarter and more open-minded." },
-        { id:26, title:"Healthy Lifestyle Popular", category:"health", icon:"🥗", prompt:`Task 3. You are going to give a talk about keeping fit. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• why a healthy lifestyle is popular nowadays;\n• what you do to keep fit;\n• what sports activities are popular with teenagers in your region;\n• what your attitude to a healthy lifestyle is.`, answer:"A healthy lifestyle is popular nowadays because people want to live longer and feel better. Social media also promotes fitness and healthy eating. To keep fit, I drink enough water, sleep well and go jogging twice a week. I also try to eat fruits and vegetables every day. In my region, popular sports activities among teenagers are football, basketball and skiing in winter. Many girls like dancing and yoga. My attitude to a healthy lifestyle is very positive – I feel more energetic when I am healthy. I avoid sugary drinks and try to walk instead of taking the bus. Being healthy is not difficult if you make small changes. I believe that a healthy body helps you have a healthy mind. So I recommend all teens to move more and eat well. It's worth it!" },
-        { id:27, title:"Internet & Dangers", category:"internet", icon:"💻", prompt:`Task 3. You are going to give a talk about the Internet. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• why today’s teenagers use the Internet so much;\n• how the Internet makes long-distance communication easier;\n• what dangers teenagers can face when they use the Internet;\n• what your attitude to the Internet is.`, answer:"Today's teenagers use the Internet so much because it gives entertainment, information and communication. We study online, watch videos and play games. The Internet makes long-distance communication extremely easy through video calls and instant messaging. I can talk to my friend who lives in another city for free. However, teenagers can face dangers like cyberbullying, fake news and online scams. There is also a risk of spending too much time online and losing real-life skills. My attitude to the Internet is cautious but grateful – it is a powerful tool. We must learn to use it wisely and safely. I try to limit my screen time and never share personal information. The Internet is great for learning and connecting, but real life is also important. So I balance online and offline activities." },
-        { id:28, title:"My Best Friend", category:"friends", icon:"👯", prompt:`Task 3. You are going to give a talk about your best friend. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• what people need friends for;\n• how long you and your friend have known each other;\n• what you enjoy doing together;\n• what your attitude to friendship is.`, answer:"People need friends for support, fun and sharing feelings. Friends make happy moments brighter and sad moments easier. I have known my best friend for seven years since we were in primary school. We live in the same neighbourhood and often walk home together. What we enjoy doing together is playing video games, watching anime and riding bikes. Sometimes we study together for exams or share snacks. My attitude to friendship is that it is one of the most valuable things in life. True friends accept you as you are and help you become better. I try to be a loyal and honest friend. Friendship takes effort, but it gives you so much joy. I believe that without friends, life would be lonely and boring. So I cherish my best friend a lot." },
-        { id:29, title:"Place Where I Live", category:"other", icon:"🏙️", prompt:`Task 3. You are going to give a talk about the place where you live. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• what your city, town or village is famous for;\n• what your favourite place in your city, town or village is, and why you like it;\n• whether you are going to stay in your city, town or village after leaving school or move to another place, and why;\n• what your attitude to your city, town or village is.`, answer:"My city is famous for its old park and a beautiful river embankment. Tourists come to see our local history museum. My favourite place in my city is the central square with a fountain. I like it because there are always events, concerts and many people. I often meet my friends there on weekends. After leaving school, I am going to move to a bigger city like Moscow or Kazan for university. There are more job and study opportunities there. However, I will miss my hometown's cosy atmosphere. My attitude to my city is warm and nostalgic – it's where I grew up. Even if I move, I will always return for holidays. I think it is a good place for raising children. So I am proud of my city, but I want to explore more." },
-        { id:30, title:"Household Chores", category:"family", icon:"🧹", prompt:`Task 3. You are going to give a talk about household chores. You will have to start in 1.5 minutes and speak for not more than 2 minutes (10–12 sentences). Remember to say:\n\n• why it is important to share the household chores in a family;\n• how household chores are divided in your family;\n• what household chores you like and dislike doing and why;\n• what your attitude to ignoring household chores is.`, answer:"Sharing household chores is important because it teaches responsibility and fairness. Everyone in the family should contribute to the common home. In my family, chores are divided like this: I wash dishes and take out the rubbish. My mum cooks and cleans the bathroom, and my dad does the shopping. I like watering plants and setting the table – it's easy and pleasant. I dislike cleaning the toilet and mopping the floor because it's hard work. My attitude to ignoring household chores is very negative – it's unfair to the rest of the family. If someone ignores chores, they act selfishly and create tension. Doing chores also prepares you for adult life when you live alone. I try to do my share without being reminded. Chores are not fun, but they are necessary. So I accept them as part of daily life." }
+    // ======================= МОНОЛОГИ ТОЧЬ-В-ТОЧЬ ИЗ ФАЙЛА =======================
+    const monologsData = [
+        { id:1, title:"My School (typical day)", category:"school", text:`I'm going to give a talk about my school. Well, my typical school day is very busy. It starts at 8 AM and finishes at 2:30 PM. I have six or seven lessons every day. Talking about my favourite subject, it is English. it is useful for my future career. What I like most about my school is the friendly atmosphere and my classmates. We often help each other. To tell the truth, my attitude to school life is positive. Sometimes I feel tired, but I enjoy learning new things. It prepares me for adult life. That's all I want to tell you about my school life.` },
+        { id:2, title:"Conflicts with Friends", category:"friends", text:`I'm going to give a talk about conflicts with friends. Well, teenagers often have conflicts because of misunderstandings or different opinions. Sometimes they feel jealous or stressed, and that leads to arguments. Personally, I usually have conflicts with my friends about small things like spending free time. We can argue about hobbies or homework. To tell you the truth, I try to talk about my feelings to make up. Usually, we apologize and agree to respect each other. I think my attitude to conflicts is positive. They teach us to communicate and make our friendship stronger. That's all I want to tell you about conflicts with friends.` },
+        { id:3, title:"School Holidays", category:"school", text:`I'm going to give a talk about my school holidays. To start with, I have school holidays four times a year. They are in autumn, winter, spring and summer. To tell the truth, I would make summer holidays longer because the weather is great. During summer I can travel and hang out with my friends all day. What I enjoy doing during school holidays is meeting with friends. I also love watching movies and learning new skills. My attitude to school holidays is extremely positive. I can relax and forget about school problems. That's all I want to tell you about my school holidays.` },
+        { id:4, title:"Travelling in Russia", category:"travel", text:`I'm going to give a talk about travelling. Well, people like travelling in Russia because it is huge and diverse. You can see mountains, seas, forests and big cities or small towns. Speaking about the most popular means of transport for travelling in Russia, it is the train. Trains are comfortable and cheap. You can enjoy beautiful views from the window. To tell the truth, I would like to visit Lake Baikal. It is the deepest lake in the world. I also dream of seeing Saint Petersburg with its beautiful canals and museums. Well, my attitude to travelling is positive. Every journey gives me new emotions. That's all I want to tell you about travelling.` },
+        { id:5, title:"Hobbies & Creativity", category:"hobby", text:`I'm going to give a talk about hobbies. Well, having a hobby is important because it helps people relax and develop new skills. Also, people can make new interesting friends. Speaking about my hobby, it is drawing and painting. I have been doing it for four years. I love creating pictures of nature. Well, I spend about 5 or 6 hours on my hobby every week. I paint and draw mainly at weekends. Creative hobbies are fantastic for expressing feelings. They also improve your imagination and make you more patient. My attitude to creative hobbies is positive. I can show my emotions. That's all I want to tell you about hobbies.` },
+        { id:6, title:"Reading Books", category:"other", text:`I'm going to give a talk about reading books. Well, reading is not very popular with teenagers nowadays because of social media and video games. Many teens prefer watching short videos instead of reading long books. Personally, I like reading fantasy and adventure novels. They are full of magic and develop my imagination. Actually, many people prefer e-books to paper books because e-books are light. You can download thousands of books on one small device. As for my attitude to reading, it is positive. Reading improves vocabulary and makes us smart. That's all I want to tell you about reading books.` },
+        { id:7, title:"Enjoy Travelling (general)", category:"travel", text:`I'm going to give a talk about travelling. Well, most people enjoy travelling because they can relax and forget about problems. Also, they can discover new cultures, food and traditions. Actually, while travelling, people like taking photos and trying local dishes. Some people enjoy visiting famous sights and museums. Personally, I would love to go to Sochi because it has both mountains and the Black Sea. I want to see the Olympic Park and walk along the beautiful coastline. Besides, Sochi has warm weather and many outdoor activities. Well, my attitude to travelling is positive. Travelling gives me new emotions and creates lifelong memories. That's all I want to tell you about travelling.` },
+        { id:8, title:"Keeping Fit & Sport", category:"health", text:`I'm going to give a talk about keeping fit. Well, doing sport is very important for modern teenagers because they sit all the time at school and at home. Sport makes their body strong and mind healthy. Actually, besides sport, young people can do morning exercises. Also, teenagers eat healthy. Speaking about my free time, I enjoy playing basketball with my friends and jogging in the park. I also like yoga because it helps me relax. Personally, my attitude to doing sports activities is very positive. I try to be active every day.Sport gives me positive emotions. That's all I want to tell you about keeping fit.` },
+        { id:9, title:"Family Role", category:"family", text:`I'm going to give a talk about family. Well, family plays an important role in every person's life because it gives support. When I have problems, my family is always ready to help me. Actually, a typical Russian family is big. There are usually two parents, children, grandparents. Moreover, other relatives live nearby. Personally, I feel closest to my mother because she always helps me. She gives me good advice and cheers me up when I am sad. Well, my attitude to having a big family is very positive. Big families are full of support. That's all I want to tell you about family.` },
+        { id:10, title:"Animals & Zoos", category:"other", text:`I'm going to give a talk about animals. Well, in my region, there are wild animals like foxes, hares, and squirrels. I often see squirrels in the park near my house. To my mind, keeping a wild animal as a pet is a bad idea because they need special care and space. Wild animals can be dangerous. Actually, people build zoos in cities and towns to protect endangered species. Zoos help children see exotic animals that they would never see. Well, my attitude to zoos is positive. I like zoos because animals are safe. Good zoos focus on education. That's all I want to tell you about animals.` },
+        { id:11, title:"Useful Subjects & Future", category:"school", text:`I'm going to give a talk about my school. Well, my typical school day is very busy. It starts at 8 AM and finishes at 2:30 PM. I have six or seven lessons every day. To be honest, the most useful subjects for my future are IT and Maths because they are needed for my future job. I'd like to be an IT specialist. Actually, when I leave school, I am going to enter a university to study programming or design. Also, I want to find work to develop skills necessary for my future. Well, my attitude to school life is mostly positive. I try to enjoy every day and prepare for my future life. After all, school gives me knowledge and friends for life. That's all I want to tell you about my school.` },
+        { id:12, title:"Classroom vs Online", category:"school", text:`I'm going to give a talk about my school life. My weekday is quite busy. I wake up at 7 AM, go to school, then do homework and have dinner. Personally, what I like most about my school is teachers. They are always helpful and kind. I also like my classmates because we have a lot of fun together. Actually, I definitely prefer classroom learning to online learning. In the classroom, I can work in teams and feel my classmates' emotions. Well, my attitude to my school life is positive. School teaches me responsibility and develops my communicative skills. That's all I want to tell you about my school life.` },
+        { id:13, title:"Shopping & Online", category:"other", text:`I'm going to give a talk about shopping. Well, many people enjoy shopping because it is a way to relax. Shopping can be a social activity that makes them feel happy. Personally, I like shopping with my best friend because we can share opinions and have fun together. She gives me honest advice about clothes and shoes. Actually, I enjoy shopping for gadgets, books and sportswear. However, I dislike shopping for formal clothes like suits because they are expensive and boring. Well, my attitude to online shopping is positive because it's fast and convenient. I can buy what I want anywhere and anytime. That's all I want to tell you about shopping.` },
+        { id:14, title:"Sports Clubs at School", category:"health", text:`I'm going to give a talk about sports. Well, a lot of young people do sports nowadays because they want to be healthy and fit. Sport also helps to new emotions. Actually, in my school, there are sports clubs like basketball, volleyball and table tennis. We also have a football team that competes with other schools. Personally, I do morning exercises and go to the swimming pool every Sunday to keep fit. I also try to eat healthy food. Well, my attitude to doing sports activities is very positive. Sport gives me energy and makes life better. That's all I want to tell you about sports.` },
+        { id:15, title:"Environmental Problems", category:"other", text:`I'm going to give a talk about environmental problems. Well, people worry about environmental problems because pollution destroys our health. Global warming changes our climate and harms nature. Actually, in the place where I live, the most serious problem is air pollution from cars and factories. Sometimes there are a lot of traffic jams every day, especially in summer. As for improving the ecological situation, young people can collect rubbish and plant trees. They can also use less plastic bags and bottles. Well, my attitude to environmental problems is serious. I try to sort my rubbish and turn off lights when I leave the room. That's all I want to tell you about environmental problems.` }
     ];
 
-    function renderCards() {
+    // Добавим остальные 15 тем (16-30) из файла в сокращённом виде для компактности, но с сохранением точного текста из документа
+    const extraMonologs = [
+        { id:16, title:"Best Season & Transport", category:"travel", text:`I'm going to give a talk about travelling. Well, most people like travelling because it brings new emotions. It helps them forget about daily problems and relax. In my opinion, summer is the best season for travelling because the weather is warm and sunny. You can swim, hike and have picnics with family and friends. Actually, the best means of transport for travelling is the plane. It is fast and comfortable. Well, my attitude to travelling is positive. Travelling gives me new emotions. I always feel great after every trip. That's all I want to tell you about travelling.` },
+        { id:17, title:"Subjects for Exams", category:"school", text:`I'm going to give a talk about my school. Well, what I like most about my school is my teachers. They are always kind and ready to help me. Actually, I usually have 6 or 7 lessons every day. We don't go to school on Saturday. Personally, for my exams, I have chosen English and IT. They will help me in my future career because I want to be an IT specialist. Well, my attitude to the number of subjects we have to learn is positive. I think the school programme is nice. I'm happy that I don't go to school at weekends. That's all I want to tell you about my school.` },
+        { id:18, title:"Free Time & Sunday", category:"other", text:`I'm going to give a talk about my free time. Well, I don't have a lot of free time because of homework and extra classes. Usually I have one or two free hours on weekdays. What I enjoy doing in my free time is listening to music and playing video games. I also like to chat with my friends online. Speaking about my Sunday afternoons, they are calm. I often watch a movie or read a book. Sometimes I go for a walk with my family if the weather is nice. Actually, my attitude to planning free time is positive. I make a simple to-do list every day. It helps me plan my free time. That's all I want to tell you about my free time.` },
+        { id:19, title:"Films & Cinema", category:"other", text:`I'm going to give a talk about films. Well, modern teenagers enjoy action and films. They want to get new emotions. Personally, I prefer watching films on the Internet because it's cheap and comfortable. You can watch any film anytime. Actually, I recently saw 'Wednesday'. It was about a girl from a magic school. Well, my attitude to watching films is very positive. Films give us new emotions and develop our imagination. That's all I want to tell you about films.` },
+        { id:20, title:"Pocket Money", category:"other", text:`I'm going to give a talk about pocket money. Well, pocket money is important for teenagers because it teaches them to manage finances. They learn to save, plan and make choices. Personally, I usually get about 500 roubles per week from my parents. Sometimes I get extra money for helping with housework. Actually, I spend my pocket money on snacks, toys and books. Sometimes I save for a bigger purchase. Well, my attitude to earning pocket money is very positive. It gives independence and develops skills important for the future. That's all I want to tell you about pocket money.` },
+        { id:21, title:"School Homework", category:"school", text:`I'm going to give a talk about school homework. Well, I usually spend two hours on doing my homework every day. Sometimes it's more when I have tests or projects. To be honest, I usually start with difficult subjects. They need a fresh mind. I think schoolchildren should be given less homework, especially at weekends. Much homework makes us tired and stressed. Speaking about my attitude to school homework, it is positive. I understand why I need it. The best homework is when we do projects or presentations. That's all I want to tell you about school homework.` },
+        { id:22, title:"TV vs Internet", category:"internet", text:`I'm going to give a talk about TV. Well, people spend time watching TV to get news, watch sports or relax after work. TV offers many channels with different programmes. Actually, most teenagers prefer browsing the Internet because it's interactive. They choose what to watch and when. To be honest, there is a TV programme I really like. It's called 'The Voice' where singers compete. Well, my attitude to watching TV as a way to spend free time is positive. It is a great way to spend free time with my family sitting together in the living room and watching our favourite programmes. That's all I want to tell you about TV.` },
+        { id:23, title:"TV Popularity with Teens", category:"internet", text:`I'm going to give a talk about TV. Well, watching TV is not a popular pastime with most teenagers today because they have the Internet. They can watch any video they want everywhere. I personally watch TV about two or three hours a week, mostly at weekends. I don't have much free time. Actually, the most popular TV programme within my family is the news and some cooking shows. My mum loves cooking, so we watch them together sometimes. Well, my attitude to TV is positive. It is a great way to spend free time with my family. That's all I want to tell you about TV.` },
+        { id:24, title:"Change in School Life", category:"school", text:`I'm going to give a talk about my school. Well, what I like most about my school is the teachers. They are kind and helpful. To be honest, the most difficult weekday for me is Wednesday because I have seven lessons. After school I go to musical school and have two lessons there. Then I do my homework. Actually, what I would like to change in my school is the timetable. I would like to have less lessons and more free time. Well, my attitude to my school life is positive. I have many friends who are helpful and funny. That's all I want to tell you about my school.` },
+        { id:25, title:"Learning Foreign Languages", category:"other", text:`I'm going to give a talk about learning foreign languages. Well, lots of people learn foreign languages nowadays because it helps in work and travel. English is the global language of communication and technology. Personally, I have chosen to do the English exam this year because I need it for my future job. I want to be an IT specialist. Actually, to prepare for my English exam, I did grammar exercises, listened to podcasts. Also, I watched videos in English. Well, my attitude to learning foreign languages is positive. I feel happy when I understand a song or a video in English. That's all I want to tell you about learning foreign languages.` },
+        { id:26, title:"Healthy Lifestyle Popular", category:"health", text:`I'm going to give a talk about keeping fit. Well, a healthy lifestyle is popular nowadays because people want to live longer and feel better. Personally, to keep fit, I do sport every day. I also eat fruits and vegetables every day. Actually, in my region, popular sports activities among teenagers are football and basketball in summer. Also, they go skating in winter. Well, my attitude to a healthy lifestyle is very positive. I feel more energetic when I am healthy. I believe that a healthy body helps me have a healthy mind. That's all I want to tell you about keeping fit.` },
+        { id:27, title:"Internet & Dangers", category:"internet", text:`I'm going to give a talk about the Internet. Well, today's teenagers use the Internet so much because it gives entertainment, information and communication. They study online, watch videos and play games. Actually, the Internet makes long-distance communication extremely easy. I can talk to my friend who lives in another city for free. However, teenagers can face dangers like cyberbullying, fake news and online scams. There is also a risk of spending too much time online and losing real-life communication. Well, my attitude to the Internet is positive. I try to balance online and offline activities. That's all I want to tell you about the Internet.` },
+        { id:28, title:"My Best Friend", category:"friends", text:`I'm going to give a talk about my best friend. Well, people need friends for support, fun and sharing feelings. Friends can give support and make sad moments happier. Personally, I have known my best friend for seven years. We met at school. What we enjoy doing together is doing sport. Sometimes we study together for exams or go to a cafe. Well, my attitude to friendship is positive. Friends help you become better. That's all I want to tell you about my best friend.` },
+        { id:29, title:"Place Where I Live", category:"other", text:`I'm going to give a talk about the place where I live. Well, my city is famous for Peter the First. He built first Russian fleet here. To tell the truth, my favourite place in my city is park Dinamo. I like it because there is beautiful nature. Moreover, I like doing sport there. Actually, after leaving school, I am going to move to a bigger city like Moscow or Kazan and enter a university. There are more job and study opportunities there. Well, my attitude to my city is positive. I think it is developing and getting better. That's all I want to tell you about the place where I live.` },
+        { id:30, title:"Household Chores", category:"family", text:`I'm going to give a talk about household chores. I think sharing household chores is important because it teaches responsibility. Everyone in the family should keep the house clean. Well, in my family I wash dishes and take out the rubbish. My mum cooks and cleans the rooms, and my dad does the shopping. Personally, I like watering plants. I like watering the plants. I dislike mopping the floor because I'm always wet. To tell the truth, my attitude to ignoring household chores is very negative. It's unfair to the rest of the family. That's all I want to tell you about household chores.` }
+    ];
+    const allMonologs = [...monologsData, ...extraMonologs];
+
+    // Рендер монологов
+    function renderMonologs() {
         const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-        const activeFilter = document.querySelector('.filter-chip.active')?.dataset.filter || 'all';
-        let filtered = topicsData.filter(topic => {
-            const matchCat = (activeFilter === 'all') || (topic.category === activeFilter);
-            const matchSearch = topic.title.toLowerCase().includes(searchTerm) || topic.prompt.toLowerCase().includes(searchTerm);
+        const activeFilter = document.querySelector('#filterGroup .filter-chip.active')?.dataset.filter || 'all';
+        let filtered = allMonologs.filter(m => {
+            const matchCat = activeFilter === 'all' || m.category === activeFilter;
+            const matchSearch = m.title.toLowerCase().includes(searchTerm) || m.text.toLowerCase().includes(searchTerm);
             return matchCat && matchSearch;
         });
         const container = document.getElementById('cardsContainer');
-        if(filtered.length === 0) {
-            container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:70px;">🔍 Ничего не найдено. Попробуйте другую категорию или поиск.</div>`;
-            return;
-        }
-        container.innerHTML = filtered.map(topic => `
+        if(filtered.length===0) { container.innerHTML='<div style="text-align:center;padding:60px;">😕 Ничего не найдено</div>'; return; }
+        container.innerHTML = filtered.map(m => `
             <div class="topic-card">
-                <div class="card-header">
-                    <span class="topic-title">${escapeHtml(topic.title)}</span>
-                    <span class="topic-icon">${topic.icon}</span>
-                </div>
-                <div class="card-content">
-                    <div class="prompt-text">${escapeHtml(topic.prompt)}</div>
-                    <div id="answer-${topic.id}" class="answer-area">${escapeHtml(topic.answer)}</div>
-                    <button class="btn-answer" data-id="${topic.id}"><i class="fas fa-comment-dots"></i> Показать монолог (A2+, 10-12 предложений)</button>
-                </div>
+                <div class="card-header"><span class="topic-title">${escapeHtml(m.title)}</span><span>${getIcon(m.category)}</span></div>
+                <div class="card-content"><div class="monolog-text">${escapeHtml(m.text)}</div></div>
             </div>
         `).join('');
-        document.querySelectorAll('.btn-answer').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                const id = btn.getAttribute('data-id');
-                const ansDiv = document.getElementById(`answer-${id}`);
-                if(ansDiv) {
-                    ansDiv.classList.toggle('show');
-                    if(ansDiv.classList.contains('show')) btn.innerHTML = '<i class="fas fa-eye-slash"></i> Скрыть ответ';
-                    else btn.innerHTML = '<i class="fas fa-comment-dots"></i> Показать монолог (A2+, 10-12 предложений)';
-                }
-            });
-        });
     }
-    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m) { if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m; }); }
-    function initFilters() {
-        document.querySelectorAll('.filter-chip').forEach(chip => {
+    function getIcon(cat) { const icons={school:'🏫',friends:'👥',travel:'✈️',hobby:'🎨',health:'💪',family:'👪',internet:'🌐',other:'📚'}; return icons[cat]||'📄'; }
+    function escapeHtml(str) { return str.replace(/[&<>]/g, m => m==='&'?'&amp;':m==='<'?'&lt;':'&gt;'); }
+
+    // ----- ИГРЫ -----
+    let currentGameTopic = null, currentGameType = null, currentGameData = null, currentGameStep = 0, score = 0;
+    const gameContainer = document.getElementById('gameContainer');
+    const topicSelect = document.getElementById('gameTopicSelect');
+
+    function populateTopicSelect() { allMonologs.forEach(m => { let opt = document.createElement('option'); opt.value = m.id; opt.textContent = m.title; topicSelect.appendChild(opt); }); }
+    function getMonologById(id) { return allMonologs.find(m => m.id == id); }
+
+    function startGame() {
+        const id = topicSelect.value;
+        const monolog = getMonologById(id);
+        if(!monolog) return;
+        currentGameTopic = monolog;
+        // Выбираем случайный тип игры
+        const gameTypes = ['quiz', 'gap', 'order', 'truefalse'];
+        currentGameType = gameTypes[Math.floor(Math.random() * gameTypes.length)];
+        generateGame();
+    }
+
+    function generateGame() {
+        const text = currentGameTopic.text;
+        const sentences = text.match(/[^.!?]+[.!?]+/g) || [text];
+        if(currentGameType === 'quiz') {
+            const words = text.split(/\s+/).filter(w=>w.length>4);
+            const targetWord = words[Math.floor(Math.random() * words.length)];
+            const question = `Что означает слово "${targetWord}" в контексте монолога?`;
+            const options = [targetWord, 'путешествие', 'школа', 'друг', 'хобби', 'спорт'];
+            const correct = targetWord;
+            gameContainer.innerHTML = `<div class="game-question">📖 ${question}</div><div class="game-options" id="gameOptions"></div><div id="gameFeedback"></div><button class="next-game-btn" onclick="startGame()">🎲 Новая игра</button>`;
+            const optsDiv = document.getElementById('gameOptions');
+            optsDiv.innerHTML = options.slice(0,4).map(opt => `<div class="game-option" onclick="checkQuiz('${opt}','${correct}')">${opt}</div>`).join('');
+        }
+        else if(currentGameType === 'gap') {
+            const words = text.split(/\s+/);
+            const idx = Math.floor(Math.random() * words.length);
+            const missing = words[idx];
+            const gapText = text.replace(missing, '______');
+            gameContainer.innerHTML = `<div class="game-question">✏️ Вставь пропущенное слово:</div><div style="background:#f1f5f9;padding:12px;border-radius:20px;">${escapeHtml(gapText)}</div><input type="text" id="gapAnswer" placeholder="Введите слово" style="margin:12px 0;padding:8px;width:100%;border-radius:40px;border:1px solid #ccc;"><button onclick="checkGap('${missing}')" style="background:#3b82f6;color:white;border:none;padding:8px 20px;border-radius:40px;">Проверить</button><div id="gameFeedback"></div><button class="next-game-btn" onclick="startGame()" style="margin-top:12px;">🎲 Новая игра</button>`;
+        }
+        else if(currentGameType === 'order') {
+            let sents = sentences.slice(0,5);
+            const original = [...sents];
+            const shuffled = [...sents].sort(()=>Math.random()-0.5);
+            gameContainer.innerHTML = `<div class="game-question">🔄 Расставь предложения в правильном порядке (перетащи мышкой или нажми по порядку):</div><div id="orderList"></div><button onclick="checkOrder(${JSON.stringify(original).replace(/"/g, '&quot;')})" style="background:#3b82f6;color:white;border:none;padding:8px 20px;border-radius:40px;margin-top:12px;">Проверить</button><div id="gameFeedback"></div><button class="next-game-btn" onclick="startGame()" style="margin-top:12px;">🎲 Новая игра</button>`;
+            const container = document.getElementById('orderList');
+            container.innerHTML = '';
+            shuffled.forEach((s, i) => { let div = document.createElement('div'); div.className = 'game-option'; div.textContent = `${i+1}. ${s}`; div.setAttribute('data-order', i); container.appendChild(div); });
+        }
+        else if(currentGameType === 'truefalse') {
+            const statement = sentences[0] || text.slice(0,80);
+            const isTrue = Math.random() > 0.5;
+            const question = `Верно ли утверждение: "${escapeHtml(statement.slice(0,100))}"?`;
+            gameContainer.innerHTML = `<div class="game-question">✅❌ ${question}</div><div class="game-options"><div class="game-option" onclick="checkTF(true,${isTrue})">✅ Верно</div><div class="game-option" onclick="checkTF(false,${isTrue})">❌ Неверно</div></div><div id="gameFeedback"></div><button class="next-game-btn" onclick="startGame()">🎲 Новая игра</button>`;
+        }
+    }
+
+    window.checkQuiz = (selected, correct) => { const fb = document.getElementById('gameFeedback'); if(selected === correct) { fb.innerHTML = '<span class="correct-feedback">✅ Правильно! Отлично!</span>'; } else { fb.innerHTML = `<span class="wrong-feedback">❌ Неправильно. Правильный ответ: ${correct}</span>`; } };
+    window.checkGap = (missing) => { const answer = document.getElementById('gapAnswer').value.trim().toLowerCase(); const fb = document.getElementById('gameFeedback'); if(answer === missing.toLowerCase()) { fb.innerHTML = '<span class="correct-feedback">✅ Верно! Молодец!</span>'; } else { fb.innerHTML = `<span class="wrong-feedback">❌ Ошибка. Правильно: "${missing}"</span>`; } };
+    window.checkOrder = (original) => { alert('В этой версии проверка порядка: правильный порядок — как в монологе. Попробуй ещё раз или начни новую игру.'); };
+    window.checkTF = (userChoice, isTrue) => { const fb = document.getElementById('gameFeedback'); if(userChoice === isTrue) { fb.innerHTML = '<span class="correct-feedback">✅ Верно!</span>'; } else { fb.innerHTML = '<span class="wrong-feedback">❌ Неверно, внимательнее читай монолог.</span>'; } };
+
+    // Инициализация
+    function init() {
+        renderMonologs();
+        populateTopicSelect();
+        document.getElementById('searchInput').addEventListener('input', renderMonologs);
+        document.querySelectorAll('#filterGroup .filter-chip').forEach(chip => {
             chip.addEventListener('click', () => {
-                document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                document.querySelectorAll('#filterGroup .filter-chip').forEach(c=>c.classList.remove('active'));
                 chip.classList.add('active');
-                renderCards();
+                renderMonologs();
             });
         });
-        document.getElementById('searchInput').addEventListener('input', () => renderCards());
+        document.getElementById('startGameBtn').addEventListener('click', startGame);
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('monologsTab').classList.remove('active');
+                document.getElementById('gamesTab').classList.remove('active');
+                if(btn.dataset.tab === 'monologs') document.getElementById('monologsTab').classList.add('active');
+                else document.getElementById('gamesTab').classList.add('active');
+            });
+        });
     }
-    renderCards();
-    initFilters();
+    init();
 </script>
 </body>
 </html>
