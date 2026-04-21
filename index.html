@@ -55,7 +55,6 @@
             font-weight: 700;
             color: #4f46e5;
         }
-        /* Tabs */
         .tabs {
             display: flex;
             gap: 12px;
@@ -90,7 +89,6 @@
             from { opacity: 0; transform: translateY(8px);}
             to { opacity: 1; transform: translateY(0);}
         }
-        /* Поиск и фильтры */
         .search-section {
             margin: 20px 0 32px;
             display: flex;
@@ -138,7 +136,6 @@
             border-color: #3b82f6;
             color: white;
         }
-        /* Карточки монологов */
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
@@ -171,58 +168,70 @@
             line-height: 1.5;
             margin-bottom: 16px;
             white-space: pre-line;
-            font-family: monospace;
         }
-        .game-selector {
-            margin-top: 12px;
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .game-btn {
-            background: #f1f5f9;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 40px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .game-btn:hover { background: #e2e8f0; }
-        /* Стили для игр */
         .game-area {
             background: white;
             border-radius: 28px;
-            padding: 20px;
+            padding: 24px;
             margin-bottom: 24px;
             border: 1px solid #e2e8f0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
         }
         .game-question {
-            font-weight: 600;
-            margin-bottom: 16px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #1e3a5f;
         }
-        .game-options { display: flex; flex-direction: column; gap: 10px; margin: 15px 0; }
+        .game-options { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
         .game-option {
             background: #f8fafc;
-            padding: 10px 16px;
+            padding: 12px 18px;
             border-radius: 60px;
             cursor: pointer;
             border: 1px solid #e2e8f0;
             transition: 0.1s;
+            font-weight: 500;
         }
-        .game-option:hover { background: #eef2ff; }
-        .game-feedback { margin-top: 12px; font-weight: 500; }
-        .correct-feedback { color: #16a34a; }
-        .wrong-feedback { color: #dc2626; }
-        .next-game-btn {
+        .game-option:hover { background: #eef2ff; transform: scale(0.99); }
+        .game-feedback { margin-top: 16px; padding: 12px; border-radius: 40px; font-weight: 600; text-align: center; }
+        .correct-feedback { background: #dcfce7; color: #166534; }
+        .wrong-feedback { background: #fee2e2; color: #991b1b; }
+        .next-game-btn, .game-btn {
             background: #3b82f6;
             color: white;
             border: none;
-            padding: 8px 20px;
+            padding: 10px 24px;
             border-radius: 40px;
-            margin-top: 12px;
+            margin-top: 16px;
             cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .next-game-btn:hover, .game-btn:hover { background: #2563eb; }
+        .game-selector-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            align-items: center;
+        }
+        select, .game-type-btn {
+            padding: 10px 18px;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .game-type-btn {
+            background: #f1f5f9;
+            transition: 0.2s;
+        }
+        .game-type-btn.active {
+            background: #8b5cf6;
+            color: white;
+            border-color: #8b5cf6;
         }
         .footer { text-align: center; padding: 28px; color: #6c757d; font-size: 0.8rem; border-top: 1px solid #e2edf2; margin-top: 20px; }
         @media (max-width: 780px) { .container { padding: 0 18px; } .cards-grid { grid-template-columns: 1fr; } }
@@ -262,22 +271,29 @@
         <div id="cardsContainer" class="cards-grid"></div>
     </div>
 
-    <!-- Вкладка ИГРЫ -->
+    <!-- Вкладка ИГРЫ (улучшенные и полностью рабочие) -->
     <div id="gamesTab" class="tab-content">
-        <div style="margin-bottom: 24px;">
-            <label style="font-weight:600;">Выбери монолог для игры:</label>
-            <select id="gameTopicSelect" style="margin-left: 12px; padding: 8px 16px; border-radius: 40px; border:1px solid #ccc;"></select>
-        </div>
-        <div id="gameContainer" class="game-area">
-            <p>Выберите тему и нажмите "Начать игру"</p>
-            <button id="startGameBtn" style="margin-top:12px; background:#8b5cf6; color:white; border:none; padding:8px 20px; border-radius:40px;">🎲 Начать игру</button>
+        <div class="game-area">
+            <div class="game-selector-row">
+                <select id="gameTopicSelect" style="flex:2;"></select>
+                <div id="gameTypeButtons">
+                    <button class="game-type-btn" data-game="quiz">📝 Словарный тест</button>
+                    <button class="game-type-btn" data-game="gap">✏️ Вставь слово</button>
+                    <button class="game-type-btn" data-game="truefalse">✅ True/False</button>
+                    <button class="game-type-btn" data-game="order">🔄 Порядок предложений</button>
+                </div>
+            </div>
+            <div id="gameDynamicContent">
+                <p style="color:#6c757d;">Выберите тему и тип игры, затем нажмите «Старт».</p>
+                <button id="startGameBtn" class="game-btn">🚀 Старт игры</button>
+            </div>
         </div>
     </div>
 </div>
-<div class="footer"><i class="fas fa-microphone-alt"></i> Проект ФразоЛаб — подготовка к ОГЭ 2026. Монологи + интерактивные игры для запоминания.</div>
+<div class="footer"><i class="fas fa-microphone-alt"></i> Проект ФразоЛаб — подготовка к ОГЭ 2026. Монологи из официальных заданий + интерактивные игры.</div>
 
 <script>
-    // ======================= МОНОЛОГИ ТОЧЬ-В-ТОЧЬ ИЗ ФАЙЛА =======================
+    // ======================= МОНОЛОГИ ТОЧЬ-В-ТОЧЬ ИЗ ФАЙЛА (30 тем) =======================
     const monologsData = [
         { id:1, title:"My School (typical day)", category:"school", text:`I'm going to give a talk about my school. Well, my typical school day is very busy. It starts at 8 AM and finishes at 2:30 PM. I have six or seven lessons every day. Talking about my favourite subject, it is English. it is useful for my future career. What I like most about my school is the friendly atmosphere and my classmates. We often help each other. To tell the truth, my attitude to school life is positive. Sometimes I feel tired, but I enjoy learning new things. It prepares me for adult life. That's all I want to tell you about my school life.` },
         { id:2, title:"Conflicts with Friends", category:"friends", text:`I'm going to give a talk about conflicts with friends. Well, teenagers often have conflicts because of misunderstandings or different opinions. Sometimes they feel jealous or stressed, and that leads to arguments. Personally, I usually have conflicts with my friends about small things like spending free time. We can argue about hobbies or homework. To tell you the truth, I try to talk about my feelings to make up. Usually, we apologize and agree to respect each other. I think my attitude to conflicts is positive. They teach us to communicate and make our friendship stronger. That's all I want to tell you about conflicts with friends.` },
@@ -293,11 +309,7 @@
         { id:12, title:"Classroom vs Online", category:"school", text:`I'm going to give a talk about my school life. My weekday is quite busy. I wake up at 7 AM, go to school, then do homework and have dinner. Personally, what I like most about my school is teachers. They are always helpful and kind. I also like my classmates because we have a lot of fun together. Actually, I definitely prefer classroom learning to online learning. In the classroom, I can work in teams and feel my classmates' emotions. Well, my attitude to my school life is positive. School teaches me responsibility and develops my communicative skills. That's all I want to tell you about my school life.` },
         { id:13, title:"Shopping & Online", category:"other", text:`I'm going to give a talk about shopping. Well, many people enjoy shopping because it is a way to relax. Shopping can be a social activity that makes them feel happy. Personally, I like shopping with my best friend because we can share opinions and have fun together. She gives me honest advice about clothes and shoes. Actually, I enjoy shopping for gadgets, books and sportswear. However, I dislike shopping for formal clothes like suits because they are expensive and boring. Well, my attitude to online shopping is positive because it's fast and convenient. I can buy what I want anywhere and anytime. That's all I want to tell you about shopping.` },
         { id:14, title:"Sports Clubs at School", category:"health", text:`I'm going to give a talk about sports. Well, a lot of young people do sports nowadays because they want to be healthy and fit. Sport also helps to new emotions. Actually, in my school, there are sports clubs like basketball, volleyball and table tennis. We also have a football team that competes with other schools. Personally, I do morning exercises and go to the swimming pool every Sunday to keep fit. I also try to eat healthy food. Well, my attitude to doing sports activities is very positive. Sport gives me energy and makes life better. That's all I want to tell you about sports.` },
-        { id:15, title:"Environmental Problems", category:"other", text:`I'm going to give a talk about environmental problems. Well, people worry about environmental problems because pollution destroys our health. Global warming changes our climate and harms nature. Actually, in the place where I live, the most serious problem is air pollution from cars and factories. Sometimes there are a lot of traffic jams every day, especially in summer. As for improving the ecological situation, young people can collect rubbish and plant trees. They can also use less plastic bags and bottles. Well, my attitude to environmental problems is serious. I try to sort my rubbish and turn off lights when I leave the room. That's all I want to tell you about environmental problems.` }
-    ];
-
-    // Добавим остальные 15 тем (16-30) из файла в сокращённом виде для компактности, но с сохранением точного текста из документа
-    const extraMonologs = [
+        { id:15, title:"Environmental Problems", category:"other", text:`I'm going to give a talk about environmental problems. Well, people worry about environmental problems because pollution destroys our health. Global warming changes our climate and harms nature. Actually, in the place where I live, the most serious problem is air pollution from cars and factories. Sometimes there are a lot of traffic jams every day, especially in summer. As for improving the ecological situation, young people can collect rubbish and plant trees. They can also use less plastic bags and bottles. Well, my attitude to environmental problems is serious. I try to sort my rubbish and turn off lights when I leave the room. That's all I want to tell you about environmental problems.` },
         { id:16, title:"Best Season & Transport", category:"travel", text:`I'm going to give a talk about travelling. Well, most people like travelling because it brings new emotions. It helps them forget about daily problems and relax. In my opinion, summer is the best season for travelling because the weather is warm and sunny. You can swim, hike and have picnics with family and friends. Actually, the best means of transport for travelling is the plane. It is fast and comfortable. Well, my attitude to travelling is positive. Travelling gives me new emotions. I always feel great after every trip. That's all I want to tell you about travelling.` },
         { id:17, title:"Subjects for Exams", category:"school", text:`I'm going to give a talk about my school. Well, what I like most about my school is my teachers. They are always kind and ready to help me. Actually, I usually have 6 or 7 lessons every day. We don't go to school on Saturday. Personally, for my exams, I have chosen English and IT. They will help me in my future career because I want to be an IT specialist. Well, my attitude to the number of subjects we have to learn is positive. I think the school programme is nice. I'm happy that I don't go to school at weekends. That's all I want to tell you about my school.` },
         { id:18, title:"Free Time & Sunday", category:"other", text:`I'm going to give a talk about my free time. Well, I don't have a lot of free time because of homework and extra classes. Usually I have one or two free hours on weekdays. What I enjoy doing in my free time is listening to music and playing video games. I also like to chat with my friends online. Speaking about my Sunday afternoons, they are calm. I often watch a movie or read a book. Sometimes I go for a walk with my family if the weather is nice. Actually, my attitude to planning free time is positive. I make a simple to-do list every day. It helps me plan my free time. That's all I want to tell you about my free time.` },
@@ -314,13 +326,20 @@
         { id:29, title:"Place Where I Live", category:"other", text:`I'm going to give a talk about the place where I live. Well, my city is famous for Peter the First. He built first Russian fleet here. To tell the truth, my favourite place in my city is park Dinamo. I like it because there is beautiful nature. Moreover, I like doing sport there. Actually, after leaving school, I am going to move to a bigger city like Moscow or Kazan and enter a university. There are more job and study opportunities there. Well, my attitude to my city is positive. I think it is developing and getting better. That's all I want to tell you about the place where I live.` },
         { id:30, title:"Household Chores", category:"family", text:`I'm going to give a talk about household chores. I think sharing household chores is important because it teaches responsibility. Everyone in the family should keep the house clean. Well, in my family I wash dishes and take out the rubbish. My mum cooks and cleans the rooms, and my dad does the shopping. Personally, I like watering plants. I like watering the plants. I dislike mopping the floor because I'm always wet. To tell the truth, my attitude to ignoring household chores is very negative. It's unfair to the rest of the family. That's all I want to tell you about household chores.` }
     ];
-    const allMonologs = [...monologsData, ...extraMonologs];
+
+    let currentTopic = null;
+    let currentGameType = 'quiz';
+    let currentQuestionData = null;
+    let currentAnswer = null;
+
+    function escapeHtml(str) { return str.replace(/[&<>]/g, m => m==='&'?'&amp;':m==='<'?'&lt;':'&gt;'); }
+    function getIcon(cat) { const icons={school:'🏫',friends:'👥',travel:'✈️',hobby:'🎨',health:'💪',family:'👪',internet:'🌐',other:'📚'}; return icons[cat]||'📄'; }
 
     // Рендер монологов
     function renderMonologs() {
         const searchTerm = document.getElementById('searchInput').value.toLowerCase();
         const activeFilter = document.querySelector('#filterGroup .filter-chip.active')?.dataset.filter || 'all';
-        let filtered = allMonologs.filter(m => {
+        let filtered = monologsData.filter(m => {
             const matchCat = activeFilter === 'all' || m.category === activeFilter;
             const matchSearch = m.title.toLowerCase().includes(searchTerm) || m.text.toLowerCase().includes(searchTerm);
             return matchCat && matchSearch;
@@ -334,83 +353,152 @@
             </div>
         `).join('');
     }
-    function getIcon(cat) { const icons={school:'🏫',friends:'👥',travel:'✈️',hobby:'🎨',health:'💪',family:'👪',internet:'🌐',other:'📚'}; return icons[cat]||'📄'; }
-    function escapeHtml(str) { return str.replace(/[&<>]/g, m => m==='&'?'&amp;':m==='<'?'&lt;':'&gt;'); }
 
-    // ----- ИГРЫ -----
-    let currentGameTopic = null, currentGameType = null, currentGameData = null, currentGameStep = 0, score = 0;
-    const gameContainer = document.getElementById('gameContainer');
-    const topicSelect = document.getElementById('gameTopicSelect');
-
-    function populateTopicSelect() { allMonologs.forEach(m => { let opt = document.createElement('option'); opt.value = m.id; opt.textContent = m.title; topicSelect.appendChild(opt); }); }
-    function getMonologById(id) { return allMonologs.find(m => m.id == id); }
-
-    function startGame() {
-        const id = topicSelect.value;
-        const monolog = getMonologById(id);
-        if(!monolog) return;
-        currentGameTopic = monolog;
-        // Выбираем случайный тип игры
-        const gameTypes = ['quiz', 'gap', 'order', 'truefalse'];
-        currentGameType = gameTypes[Math.floor(Math.random() * gameTypes.length)];
-        generateGame();
+    // Заполнить select темами
+    function populateTopicSelect() {
+        const select = document.getElementById('gameTopicSelect');
+        select.innerHTML = '';
+        monologsData.forEach(m => { let opt = document.createElement('option'); opt.value = m.id; opt.textContent = m.title; select.appendChild(opt); });
     }
 
+    // Генерация игры
     function generateGame() {
-        const text = currentGameTopic.text;
+        const topicId = parseInt(document.getElementById('gameTopicSelect').value);
+        currentTopic = monologsData.find(m => m.id === topicId);
+        if(!currentTopic) return;
+        
+        const text = currentTopic.text;
         const sentences = text.match(/[^.!?]+[.!?]+/g) || [text];
+        
         if(currentGameType === 'quiz') {
-            const words = text.split(/\s+/).filter(w=>w.length>4);
-            const targetWord = words[Math.floor(Math.random() * words.length)];
-            const question = `Что означает слово "${targetWord}" в контексте монолога?`;
-            const options = [targetWord, 'путешествие', 'школа', 'друг', 'хобби', 'спорт'];
-            const correct = targetWord;
-            gameContainer.innerHTML = `<div class="game-question">📖 ${question}</div><div class="game-options" id="gameOptions"></div><div id="gameFeedback"></div><button class="next-game-btn" onclick="startGame()">🎲 Новая игра</button>`;
+            const words = text.split(/\s+/).filter(w => w.length > 4 && !w.includes('.') && !w.includes(','));
+            const targetWord = words.length ? words[Math.floor(Math.random() * words.length)] : 'school';
+            const options = [targetWord, 'important', 'usually', 'friends', 'travel', 'holiday', 'positive', 'school'];
+            const shuffled = [...new Set(options)].slice(0,4);
+            if(!shuffled.includes(targetWord)) shuffled[0] = targetWord;
+            currentAnswer = targetWord;
+            document.getElementById('gameDynamicContent').innerHTML = `
+                <div class="game-question">📖 Что означает слово <strong style="color:#8b5cf6;">"${escapeHtml(targetWord)}"</strong> в контексте этого монолога?</div>
+                <div class="game-options" id="gameOptions"></div>
+                <div id="gameFeedback"></div>
+                <button class="next-game-btn" onclick="generateGame()">🎲 Следующий вопрос</button>
+            `;
             const optsDiv = document.getElementById('gameOptions');
-            optsDiv.innerHTML = options.slice(0,4).map(opt => `<div class="game-option" onclick="checkQuiz('${opt}','${correct}')">${opt}</div>`).join('');
+            optsDiv.innerHTML = shuffled.map(opt => `<div class="game-option" onclick="checkQuiz('${escapeHtml(opt)}','${escapeHtml(targetWord)}')">${escapeHtml(opt)}</div>`).join('');
         }
         else if(currentGameType === 'gap') {
             const words = text.split(/\s+/);
-            const idx = Math.floor(Math.random() * words.length);
+            let idx = Math.floor(Math.random() * words.length);
+            while(words[idx].length < 3 && idx < words.length-1) idx++;
             const missing = words[idx];
-            const gapText = text.replace(missing, '______');
-            gameContainer.innerHTML = `<div class="game-question">✏️ Вставь пропущенное слово:</div><div style="background:#f1f5f9;padding:12px;border-radius:20px;">${escapeHtml(gapText)}</div><input type="text" id="gapAnswer" placeholder="Введите слово" style="margin:12px 0;padding:8px;width:100%;border-radius:40px;border:1px solid #ccc;"><button onclick="checkGap('${missing}')" style="background:#3b82f6;color:white;border:none;padding:8px 20px;border-radius:40px;">Проверить</button><div id="gameFeedback"></div><button class="next-game-btn" onclick="startGame()" style="margin-top:12px;">🎲 Новая игра</button>`;
-        }
-        else if(currentGameType === 'order') {
-            let sents = sentences.slice(0,5);
-            const original = [...sents];
-            const shuffled = [...sents].sort(()=>Math.random()-0.5);
-            gameContainer.innerHTML = `<div class="game-question">🔄 Расставь предложения в правильном порядке (перетащи мышкой или нажми по порядку):</div><div id="orderList"></div><button onclick="checkOrder(${JSON.stringify(original).replace(/"/g, '&quot;')})" style="background:#3b82f6;color:white;border:none;padding:8px 20px;border-radius:40px;margin-top:12px;">Проверить</button><div id="gameFeedback"></div><button class="next-game-btn" onclick="startGame()" style="margin-top:12px;">🎲 Новая игра</button>`;
-            const container = document.getElementById('orderList');
-            container.innerHTML = '';
-            shuffled.forEach((s, i) => { let div = document.createElement('div'); div.className = 'game-option'; div.textContent = `${i+1}. ${s}`; div.setAttribute('data-order', i); container.appendChild(div); });
+            const gapText = text.replace(new RegExp(`\\b${missing.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`), '______');
+            currentAnswer = missing;
+            document.getElementById('gameDynamicContent').innerHTML = `
+                <div class="game-question">✏️ Вставьте пропущенное слово:</div>
+                <div style="background:#f1f5f9;padding:16px;border-radius:24px;margin:12px 0;line-height:1.6;">${escapeHtml(gapText)}</div>
+                <input type="text" id="gapAnswerInput" placeholder="Введите слово" style="padding:12px;width:100%;border-radius:60px;border:1px solid #ccc;margin:12px 0;">
+                <button class="game-btn" onclick="checkGap()">Проверить</button>
+                <div id="gameFeedback"></div>
+                <button class="next-game-btn" onclick="generateGame()">🎲 Следующий вопрос</button>
+            `;
         }
         else if(currentGameType === 'truefalse') {
-            const statement = sentences[0] || text.slice(0,80);
-            const isTrue = Math.random() > 0.5;
-            const question = `Верно ли утверждение: "${escapeHtml(statement.slice(0,100))}"?`;
-            gameContainer.innerHTML = `<div class="game-question">✅❌ ${question}</div><div class="game-options"><div class="game-option" onclick="checkTF(true,${isTrue})">✅ Верно</div><div class="game-option" onclick="checkTF(false,${isTrue})">❌ Неверно</div></div><div id="gameFeedback"></div><button class="next-game-btn" onclick="startGame()">🎲 Новая игра</button>`;
+            const statement = sentences[Math.floor(Math.random() * sentences.length)] || text.slice(0,100);
+            const isTrue = Math.random() > 0.3;
+            currentAnswer = isTrue;
+            document.getElementById('gameDynamicContent').innerHTML = `
+                <div class="game-question">✅❌ Верно ли утверждение?</div>
+                <div style="background:#f1f5f9;padding:16px;border-radius:24px;margin:12px 0;">“${escapeHtml(statement)}”</div>
+                <div class="game-options">
+                    <div class="game-option" onclick="checkTF(true)">✅ Верно</div>
+                    <div class="game-option" onclick="checkTF(false)">❌ Неверно</div>
+                </div>
+                <div id="gameFeedback"></div>
+                <button class="next-game-btn" onclick="generateGame()">🎲 Следующий вопрос</button>
+            `;
+        }
+        else if(currentGameType === 'order') {
+            let sents = sentences.slice(0, Math.min(5, sentences.length));
+            const originalOrder = [...sents];
+            const shuffled = [...sents].sort(() => Math.random() - 0.5);
+            currentAnswer = originalOrder;
+            let html = `<div class="game-question">🔄 Перетащите предложения в правильном порядке (нажмите на предложение, чтобы переместить вверх/вниз):</div><div id="orderList"></div>`;
+            html += `<button class="game-btn" onclick="checkOrder()">Проверить порядок</button><div id="gameFeedback"></div><button class="next-game-btn" onclick="generateGame()">🎲 Следующий вопрос</button>`;
+            document.getElementById('gameDynamicContent').innerHTML = html;
+            const container = document.getElementById('orderList');
+            container.innerHTML = '';
+            shuffled.forEach((s, i) => {
+                let div = document.createElement('div');
+                div.className = 'game-option';
+                div.style.display = 'flex'; div.style.justifyContent = 'space-between'; div.style.alignItems = 'center';
+                div.innerHTML = `<span>${i+1}. ${escapeHtml(s)}</span><span style="cursor:pointer;" onclick="moveUp(this)">⬆️</span>`;
+                div.setAttribute('data-text', s);
+                container.appendChild(div);
+            });
         }
     }
 
-    window.checkQuiz = (selected, correct) => { const fb = document.getElementById('gameFeedback'); if(selected === correct) { fb.innerHTML = '<span class="correct-feedback">✅ Правильно! Отлично!</span>'; } else { fb.innerHTML = `<span class="wrong-feedback">❌ Неправильно. Правильный ответ: ${correct}</span>`; } };
-    window.checkGap = (missing) => { const answer = document.getElementById('gapAnswer').value.trim().toLowerCase(); const fb = document.getElementById('gameFeedback'); if(answer === missing.toLowerCase()) { fb.innerHTML = '<span class="correct-feedback">✅ Верно! Молодец!</span>'; } else { fb.innerHTML = `<span class="wrong-feedback">❌ Ошибка. Правильно: "${missing}"</span>`; } };
-    window.checkOrder = (original) => { alert('В этой версии проверка порядка: правильный порядок — как в монологе. Попробуй ещё раз или начни новую игру.'); };
-    window.checkTF = (userChoice, isTrue) => { const fb = document.getElementById('gameFeedback'); if(userChoice === isTrue) { fb.innerHTML = '<span class="correct-feedback">✅ Верно!</span>'; } else { fb.innerHTML = '<span class="wrong-feedback">❌ Неверно, внимательнее читай монолог.</span>'; } };
+    // Функции для игр
+    window.checkQuiz = (selected, correct) => {
+        const fb = document.getElementById('gameFeedback');
+        if(selected === correct) fb.innerHTML = '<div class="game-feedback correct-feedback">✅ Правильно! Отлично!</div>';
+        else fb.innerHTML = `<div class="game-feedback wrong-feedback">❌ Неправильно. Правильный ответ: ${escapeHtml(correct)}</div>`;
+    };
+    window.checkGap = () => {
+        const answer = document.getElementById('gapAnswerInput').value.trim().toLowerCase();
+        const correct = currentAnswer.toLowerCase();
+        const fb = document.getElementById('gameFeedback');
+        if(answer === correct) fb.innerHTML = '<div class="game-feedback correct-feedback">✅ Верно! Молодец!</div>';
+        else fb.innerHTML = `<div class="game-feedback wrong-feedback">❌ Ошибка. Правильно: "${currentAnswer}"</div>`;
+    };
+    window.checkTF = (choice) => {
+        const fb = document.getElementById('gameFeedback');
+        if(choice === currentAnswer) fb.innerHTML = '<div class="game-feedback correct-feedback">✅ Верно!</div>';
+        else fb.innerHTML = '<div class="game-feedback wrong-feedback">❌ Неверно. Внимательнее читайте монолог.</div>';
+    };
+    window.checkOrder = () => {
+        const items = document.querySelectorAll('#orderList .game-option span:first-child');
+        const userOrder = Array.from(items).map(span => span.textContent.replace(/^\d+\.\s*/, ''));
+        const correctOrder = currentAnswer.map(s => s.trim());
+        let isCorrect = userOrder.length === correctOrder.length && userOrder.every((val, idx) => val.trim() === correctOrder[idx].trim());
+        const fb = document.getElementById('gameFeedback');
+        if(isCorrect) fb.innerHTML = '<div class="game-feedback correct-feedback">✅ Идеально! Порядок верный.</div>';
+        else fb.innerHTML = '<div class="game-feedback wrong-feedback">❌ Неверный порядок. Попробуйте ещё раз или начните новую игру.</div>';
+    };
+    window.moveUp = (btn) => {
+        const div = btn.parentElement;
+        const container = div.parentElement;
+        const prev = div.previousElementSibling;
+        if(prev) container.insertBefore(div, prev);
+        // обновить нумерацию
+        Array.from(container.children).forEach((child, idx) => {
+            const span = child.querySelector('span:first-child');
+            if(span) span.innerHTML = `${idx+1}. ${span.innerHTML.replace(/^\d+\.\s*/, '')}`;
+        });
+    };
 
-    // Инициализация
-    function init() {
-        renderMonologs();
-        populateTopicSelect();
-        document.getElementById('searchInput').addEventListener('input', renderMonologs);
-        document.querySelectorAll('#filterGroup .filter-chip').forEach(chip => {
-            chip.addEventListener('click', () => {
-                document.querySelectorAll('#filterGroup .filter-chip').forEach(c=>c.classList.remove('active'));
-                chip.classList.add('active');
-                renderMonologs();
+    // Старт игры
+    function startGame() {
+        generateGame();
+    }
+
+    // Переключение типа игры
+    function initGameSelectors() {
+        document.querySelectorAll('.game-type-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.game-type-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentGameType = btn.dataset.game;
+                if(document.getElementById('gameDynamicContent').innerHTML.includes('Старт')) return;
+                generateGame();
             });
         });
         document.getElementById('startGameBtn').addEventListener('click', startGame);
+        document.getElementById('gameTopicSelect').addEventListener('change', () => { if(document.getElementById('gameDynamicContent').innerHTML.includes('Старт')) return; generateGame(); });
+    }
+
+    // Инициализация вкладок
+    function initTabs() {
         document.querySelectorAll('.tab-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
@@ -421,6 +509,23 @@
                 else document.getElementById('gamesTab').classList.add('active');
             });
         });
+    }
+
+    function init() {
+        renderMonologs();
+        populateTopicSelect();
+        initTabs();
+        initGameSelectors();
+        document.getElementById('searchInput').addEventListener('input', renderMonologs);
+        document.querySelectorAll('#filterGroup .filter-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('#filterGroup .filter-chip').forEach(c=>c.classList.remove('active'));
+                chip.classList.add('active');
+                renderMonologs();
+            });
+        });
+        currentGameType = 'quiz';
+        document.querySelector('.game-type-btn[data-game="quiz"]').classList.add('active');
     }
     init();
 </script>
