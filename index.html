@@ -252,7 +252,7 @@
         <button class="tab-btn" data-tab="games">🎮 Игры по монологам</button>
     </div>
 
-    <!-- Вкладка МОНОЛОГИ (точь-в-точь из файла) -->
+    <!-- Вкладка МОНОЛОГИ -->
     <div id="monologsTab" class="tab-content active">
         <div class="search-section">
             <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Поиск по темам..."></div>
@@ -271,13 +271,12 @@
         <div id="cardsContainer" class="cards-grid"></div>
     </div>
 
-    <!-- Вкладка ИГРЫ (улучшенные и полностью рабочие) -->
+    <!-- Вкладка ИГРЫ (словарный тест удалён) -->
     <div id="gamesTab" class="tab-content">
         <div class="game-area">
             <div class="game-selector-row">
                 <select id="gameTopicSelect" style="flex:2;"></select>
                 <div id="gameTypeButtons">
-                    <button class="game-type-btn" data-game="quiz">📝 Словарный тест</button>
                     <button class="game-type-btn" data-game="gap">✏️ Вставь слово</button>
                     <button class="game-type-btn" data-game="truefalse">✅ True/False</button>
                     <button class="game-type-btn" data-game="order">🔄 Порядок предложений</button>
@@ -293,7 +292,7 @@
 <div class="footer"><i class="fas fa-microphone-alt"></i> Проект ФразоЛаб — подготовка к ОГЭ 2026. Монологи из официальных заданий + интерактивные игры.</div>
 
 <script>
-    // ======================= МОНОЛОГИ ТОЧЬ-В-ТОЧЬ ИЗ ФАЙЛА (30 тем) =======================
+    // ======================= МОНОЛОГИ (30 тем из файла) =======================
     const monologsData = [
         { id:1, title:"My School (typical day)", category:"school", text:`I'm going to give a talk about my school. Well, my typical school day is very busy. It starts at 8 AM and finishes at 2:30 PM. I have six or seven lessons every day. Talking about my favourite subject, it is English. it is useful for my future career. What I like most about my school is the friendly atmosphere and my classmates. We often help each other. To tell the truth, my attitude to school life is positive. Sometimes I feel tired, but I enjoy learning new things. It prepares me for adult life. That's all I want to tell you about my school life.` },
         { id:2, title:"Conflicts with Friends", category:"friends", text:`I'm going to give a talk about conflicts with friends. Well, teenagers often have conflicts because of misunderstandings or different opinions. Sometimes they feel jealous or stressed, and that leads to arguments. Personally, I usually have conflicts with my friends about small things like spending free time. We can argue about hobbies or homework. To tell you the truth, I try to talk about my feelings to make up. Usually, we apologize and agree to respect each other. I think my attitude to conflicts is positive. They teach us to communicate and make our friendship stronger. That's all I want to tell you about conflicts with friends.` },
@@ -328,7 +327,7 @@
     ];
 
     let currentTopic = null;
-    let currentGameType = 'quiz';
+    let currentGameType = 'gap';
     let currentQuestionData = null;
     let currentAnswer = null;
 
@@ -361,7 +360,7 @@
         monologsData.forEach(m => { let opt = document.createElement('option'); opt.value = m.id; opt.textContent = m.title; select.appendChild(opt); });
     }
 
-    // Генерация игры
+    // Генерация игры (без словарного теста)
     function generateGame() {
         const topicId = parseInt(document.getElementById('gameTopicSelect').value);
         currentTopic = monologsData.find(m => m.id === topicId);
@@ -370,23 +369,7 @@
         const text = currentTopic.text;
         const sentences = text.match(/[^.!?]+[.!?]+/g) || [text];
         
-        if(currentGameType === 'quiz') {
-            const words = text.split(/\s+/).filter(w => w.length > 4 && !w.includes('.') && !w.includes(','));
-            const targetWord = words.length ? words[Math.floor(Math.random() * words.length)] : 'school';
-            const options = [targetWord, 'important', 'usually', 'friends', 'travel', 'holiday', 'positive', 'school'];
-            const shuffled = [...new Set(options)].slice(0,4);
-            if(!shuffled.includes(targetWord)) shuffled[0] = targetWord;
-            currentAnswer = targetWord;
-            document.getElementById('gameDynamicContent').innerHTML = `
-                <div class="game-question">📖 Что означает слово <strong style="color:#8b5cf6;">"${escapeHtml(targetWord)}"</strong> в контексте этого монолога?</div>
-                <div class="game-options" id="gameOptions"></div>
-                <div id="gameFeedback"></div>
-                <button class="next-game-btn" onclick="generateGame()">🎲 Следующий вопрос</button>
-            `;
-            const optsDiv = document.getElementById('gameOptions');
-            optsDiv.innerHTML = shuffled.map(opt => `<div class="game-option" onclick="checkQuiz('${escapeHtml(opt)}','${escapeHtml(targetWord)}')">${escapeHtml(opt)}</div>`).join('');
-        }
-        else if(currentGameType === 'gap') {
+        if(currentGameType === 'gap') {
             const words = text.split(/\s+/);
             let idx = Math.floor(Math.random() * words.length);
             while(words[idx].length < 3 && idx < words.length-1) idx++;
@@ -439,11 +422,6 @@
     }
 
     // Функции для игр
-    window.checkQuiz = (selected, correct) => {
-        const fb = document.getElementById('gameFeedback');
-        if(selected === correct) fb.innerHTML = '<div class="game-feedback correct-feedback">✅ Правильно! Отлично!</div>';
-        else fb.innerHTML = `<div class="game-feedback wrong-feedback">❌ Неправильно. Правильный ответ: ${escapeHtml(correct)}</div>`;
-    };
     window.checkGap = () => {
         const answer = document.getElementById('gapAnswerInput').value.trim().toLowerCase();
         const correct = currentAnswer.toLowerCase();
@@ -524,8 +502,8 @@
                 renderMonologs();
             });
         });
-        currentGameType = 'quiz';
-        document.querySelector('.game-type-btn[data-game="quiz"]').classList.add('active');
+        currentGameType = 'gap';
+        document.querySelector('.game-type-btn[data-game="gap"]').classList.add('active');
     }
     init();
 </script>
